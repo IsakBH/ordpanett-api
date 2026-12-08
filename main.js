@@ -1,12 +1,19 @@
-import { get_user, get_users } from "./handlers/user.js";
+import { get_user, get_users, create_new_user } from "./handlers/user.js";
 
 import express from "express";
 const app = express();
 const port = 3000;
 
+app.use(express.json()); // for parsing application/json
+
 app.listen(port, () => {
-    console.log(`Example app listening on port ${port}`);
+    console.log(`Ord På Nett API listening on http://localhost:${port}`);
 });
+
+app.get("/", (req, res) => {
+    res.statusCode = 404;
+    res.sendStatus(404)
+})
 
 // en liten helsesjekk. klient kan pinge denne, og hvis den får 'ok' tilbake, vet den at tjeneren er tilgjengelig og klar for å svare på requests
 app.get("/health", (req, res) => {
@@ -29,3 +36,16 @@ app.get("/user/:user_id", async function (req, res) {
         res.send(`Fant ingen data om bruker ${user_id} i databasen. Kan den oppgitte bruker ID-en være feil?`);
     }
 });
+app.post("/create_user", async function (req, res) {
+    console.log("Mottatt request for å opprette ny bruker.");
+
+    let username = req.body.username;
+
+    let new_user = await create_new_user(username);
+    if (!new_user.errno) {
+        res.send(`Bruker \'${username}\' er opprettet i databasen.`)
+    } else {
+        res.statusCode = 500;
+        res.send("Oisann! Noe gikk galt under oppretting av bruker. :(");
+    }
+})

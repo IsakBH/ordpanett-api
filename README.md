@@ -15,4 +15,7 @@ Parametere blir understreket.
 * ***/user/<ins>user_id</ins>***
     * Henter all informasjon om 1 bruker via bruker ID, som blir oppgitt i requesten
     * Parametere: user_id
-    * Returnerer: JSON med all data om oppgitt bruker fra 'users' tabellen.
+    * Returnerer: (ved suksess) JSON med all data om oppgitt bruker fra 'users' tabellen. (ved feil) Fant ingen data om bruker ${user_id} i databasen. Kan den oppgitte bruker ID-en være feil?
+* ***/create_user***
+    * Oppretter ny bruker i databasen med informasjon fra JSON i request body
+    * Returnerer: (ved suksess) Bruker '(brukernavn)' er opprettet i databasen. (ved feil) Oisann! Noe gikk galt under oppretting av bruker. :(

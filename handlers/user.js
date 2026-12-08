@@ -23,3 +23,15 @@ export async function get_user(user_id) {
         });
     });
 }
+
+export async function create_new_user(username) {
+    const sql_statement = "INSERT INTO users (username) VALUES (?);"
+
+    return new Promise((resolve, reject) => {
+        conn.query(sql_statement, [username], function (error, result) {
+            if (error) return reject(error);
+            console.log(`Opprettet ny bruker med bruker ID ${result.insertId}, og brukernavn ${username}.`);
+            resolve(result);
+        })
+    })
+}
