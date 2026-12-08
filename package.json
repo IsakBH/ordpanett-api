@@ -1,0 +1,19 @@
+{
+  "name": "ordpanett-api",
+  "version": "1.0.0",
+  "description": "Backend API for Ord På Nett 2.0",
+  "keywords": [
+    "api"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/isakbh/ordpanett-api"
+  },
+  "author": "IsakBH",
+  "type": "commonjs",
+  "main": "main.js",
+  "dependencies": {
+    "express": "^5.3.0",
+    "mysql": "^2.18.1"
+  }
+}
