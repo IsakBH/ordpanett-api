@@ -1,18 +1,11 @@
-const express = require("express");
-const mysql = require("mysql");
+import { get_user, get_users } from "./handlers/user.js";
+
+import express from "express";
 const app = express();
 const port = 3000;
 
 app.listen(port, () => {
     console.log(`Example app listening on port ${port}`);
-});
-
-// koble til databasen
-let conn = mysql.createConnection({
-    host: "localhost",
-    user: "ordpanettapi",
-    password: "Passord01",
-    database: "ordpanett",
 });
 
 // en liten helsesjekk. klient kan pinge denne, og hvis den får 'ok' tilbake, vet den at tjeneren er tilgjengelig og klar for å svare på requests
@@ -22,17 +15,17 @@ app.get("/health", (req, res) => {
 
 app.get("/users", async function (req, res) {
     let user_list = await get_users();
-    console.log("I got a result! Here it is: ", user_list);
-    res.json(user_list)
-})
-
-async function get_users() {
-    const sql_statement = "SELECT * FROM users;";
-
-    return new Promise((resolve, reject) => {
-        conn.query(sql_statement, function (error, result) {
-            if (error) return reject(error);
-            resolve(result);
-        })
-    })
-}
+    res.json(user_list);
+});
+app.get("/user/:user_id", async function (req, res) {
+    let user_id = req.params.user_id;
+    console.log("Mottatt request med bruker id parameter: " + user_id);
+    let user_data = await get_user(user_id)
+    if (user_data.length) {
+        console.log(user_data);
+        res.json(user_data);
+    } else {
+        console.log(`Fant ingen data om bruker ${user_id} i databasen. Kan den oppgitte bruker ID-en være feil?`);
+        res.send(`Fant ingen data om bruker ${user_id} i databasen. Kan den oppgitte bruker ID-en være feil?`);
+    }
+});
