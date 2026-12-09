@@ -40,8 +40,9 @@ app.post("/create_user", async function (req, res) {
     console.log("Mottatt request for å opprette ny bruker.");
 
     let username = req.body.username;
+    let password = req.body.password;
 
-    let new_user = await create_new_user(username);
+    let new_user = await create_new_user(username, password);
     if (!new_user.errno) {
         res.send(`Bruker \'${username}\' er opprettet i databasen.`)
     } else {

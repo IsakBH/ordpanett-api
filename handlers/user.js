@@ -1,5 +1,8 @@
 import { conn } from "./database.js";
 
+// henter en liste over alle brukere i databasen
+// metode: GET
+// route: /users
 export async function get_users() {
     const sql_statement = "SELECT * FROM users;";
 
@@ -12,6 +15,9 @@ export async function get_users() {
     });
 };
 
+// henter en spesifikk bruker fra databasen
+// metode: GET
+// route: /user/:id
 export async function get_user(user_id) {
     const sql_statement = "SELECT * FROM users WHERE id = ?";
 
@@ -24,11 +30,14 @@ export async function get_user(user_id) {
     });
 }
 
-export async function create_new_user(username) {
-    const sql_statement = "INSERT INTO users (username) VALUES (?);"
+// oppretter ny bruker i databasen.
+// metode: POST
+// route: /create_new_user
+export async function create_new_user(username, password) {
+    const sql_statement = "INSERT INTO users (username, password) VALUES (?, ?);"
 
     return new Promise((resolve, reject) => {
-        conn.query(sql_statement, [username], function (error, result) {
+        conn.query(sql_statement, [username, password], function (error, result) {
             if (error) return reject(error);
             console.log(`Opprettet ny bruker med bruker ID ${result.insertId}, og brukernavn ${username}.`);
             resolve(result);
