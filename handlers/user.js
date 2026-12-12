@@ -1,4 +1,5 @@
 import { conn } from "./database.js";
+import bcrypt from "bcrypt";
 
 // henter en liste over alle brukere i databasen
 // metode: GET
@@ -36,8 +37,13 @@ export async function get_user(user_id) {
 export async function create_new_user(username, password) {
     const sql_statement = "INSERT INTO users (username, password) VALUES (?, ?);"
 
+    // hashing av passord
+    let encryption_salt_rounds = 12;
+    let hashed_password = bcrypt.hashSync(password, encryption_salt_rounds);
+    console.log(hashed_password);
+
     return new Promise((resolve, reject) => {
-        conn.query(sql_statement, [username, password], function (error, result) {
+        conn.query(sql_statement, [username, hashed_password], function (error, result) {
             if (error) return reject(error);
             console.log(`Opprettet ny bruker med bruker ID ${result.insertId}, og brukernavn ${username}.`);
             resolve(result);

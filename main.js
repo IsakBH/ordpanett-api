@@ -1,6 +1,5 @@
 import { get_user, get_users, create_new_user } from "./handlers/user.js";
 import express from "express";
-import bcrypt from "bcrypt";
 
 const app = express();
 const port = 3000;
@@ -37,21 +36,17 @@ app.get("/user/:user_id", async function (req, res) {
         res.send(`Fant ingen data om bruker ${user_id} i databasen. Kan den oppgitte bruker ID-en være feil?`);
     }
 });
-app.post("/create_user", async function (req, res) {
+app.post("/create_new_user", async function (req, res) {
     console.log("Mottatt request for å opprette ny bruker.");
 
     let username = req.body.username;
     let password = req.body.password;
-    let encryption_salt_rounds = 12;
 
-    bcrypt.hash(password, encryption_salt_rounds).then(async function (hashed_password) {
-        console.log(hashed_password);
-        let new_user = await create_new_user(username, hashed_password);
-        if (!new_user.errno) {
-            res.send(`Bruker \'${username}\' er opprettet i databasen.`)
-        } else {
-            res.statusCode = 500;
-            res.send("Oisann! Noe gikk galt under oppretting av bruker. :(");
-        }
-    })
+    let new_user = await create_new_user(username, password);
+    if (!new_user.errno) {
+        res.send(`Bruker \'${username}\' er opprettet i databasen.`)
+    } else {
+        res.statusCode = 500;
+        res.send("Oisann! Noe gikk galt under oppretting av bruker. :(");
+    }
 })
