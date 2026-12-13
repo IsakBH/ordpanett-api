@@ -1,5 +1,7 @@
 import { conn } from "./database.js";
 import bcrypt from "bcrypt";
+import jsonwebtoken from "jsonwebtoken";
+import "dotenv/config.js"; // rar måte å importe den på :thinking: - https://stackoverflow.com/questions/64620877/cant-use-dotenv-with-es6-modules
 
 // henter en liste over alle brukere i databasen
 // metode: GET
@@ -52,7 +54,24 @@ export async function create_new_user(username, password) {
 }
 
 export async function login(username, password) {
+    const database_user = await find_user(username);
 
+    try {
+        // hvis bruker ikke finnes, returner 400
+        if (!database_user) return res.status(400).json({ message: "Feil brukernavn eller passord" });
+
+        // sjekk hvis passord fra request passer med passord fra databasen
+        const matching_password = await bcrypt.compare(password, database_user.password);
+        if (!matching_password) return res.status(400).json({ message: "Feil brukernavn eller passord" });
+
+        // lag en jwt login token
+        const jwt_login_token = jsonwebtoken.sign({ id: database_user.id, username: database_user.username }, process.env.JSONWEBTOKEN_PRIVATE_KEY);
+        console.log(`Generert jsonwebtoken for bruker ${database_user.username} (ID: ${database_user.id}). Token: ${jwt_login_token}`);
+
+        return { token: jwt_login_token };
+    } catch {
+        return new Error({ error: err.message });
+    }
 }
 
 export async function find_user(username) {
