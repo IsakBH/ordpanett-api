@@ -1,5 +1,8 @@
-import { get_user, get_users, create_new_user } from "./handlers/user.js";
+import { get_user, get_users, create_new_user, find_user } from "./handlers/user.js";
 import express from "express";
+import bcrypt from "bcrypt";
+import jsonwebtoken from "jsonwebtoken";
+import "dotenv/config.js"; // rar måte å importe den på :thinking: - https://stackoverflow.com/questions/64620877/cant-use-dotenv-with-es6-modules
 
 const app = express();
 const port = 3000;
@@ -43,10 +46,32 @@ app.post("/create_new_user", async function (req, res) {
     let password = req.body.password;
 
     let new_user = await create_new_user(username, password);
+    console.log(new_user);
     if (!new_user.errno) {
         res.send(`Bruker \'${username}\' er opprettet i databasen.`)
     } else {
         res.statusCode = 500;
         res.send("Oisann! Noe gikk galt under oppretting av bruker. :(");
+    }
+})
+app.post("/login", async function (req, res) {
+    console.log("Mottatt request for å logge inn.");
+    try {
+        let request_username = req.body.username;
+        let request_password = req.body.password;
+        const database_user = await find_user(request_username);
+
+        // hvis bruker ikke finnes, returner 400
+        if (!database_user) return res.status(400).json({ message: "Feil brukernavn eller passord" });
+
+        // sjekk hvis passord fra request passer med passord fra databasen
+        const matching_password = await bcrypt.compare(request_password, database_user.password);
+        if (!matching_password) return res.status(400).json({ message: "Feil brukernavn eller passord" });
+
+        // lag en jwt login token
+        const jwt_login_token = jsonwebtoken.sign({ id: database_user.id, username: database_user.username }, process.env.JSONWEBTOKEN_PRIVATE_KEY);
+        res.status(200).json({ jwt_login_token, message: "Innlogging vellykket :)" });
+    } catch {
+        res.status(500).json({ message: "Det oppstod en feil under innlogging. ", error: err.message });
     }
 })

@@ -50,3 +50,21 @@ export async function create_new_user(username, password) {
         })
     })
 }
+
+export async function login(username, password) {
+
+}
+
+export async function find_user(username) {
+    const sql_statement = "SELECT id, username, password FROM users WHERE username = ?";
+    return new Promise((resolve, reject) => {
+        conn.query(sql_statement, [username], function (error, result, fields) {
+            if (error) return reject(error);
+            if (result.length > 0) {
+                resolve(result[0]);
+            } else { // reject hvis bruker ikke finnes
+                resolve(false);
+            }
+        })
+    })
+}
