@@ -7,7 +7,7 @@ const port = 3000;
 app.use(express.json()); // for parsing application/json
 
 app.listen(port, () => {
-    console.log(`OPN API er tilgjengelig på http://localhost:${port}`);
+    console.log(`OPN API er tilgjengelig på http://localhost:${port} \n`);
 });
 
 app.get("/", (req, res) => {
@@ -60,7 +60,9 @@ app.post("/login", async function (req, res) {
 
     if (jsonwebtoken_signin_token.token) {
         res.status(200).json({ message: "Innlogging vellykket :)", jwt_token: jsonwebtoken_signin_token.token });
-    } else {
+    } else if (jsonwebtoken_signin_token.error_message) { // feil brukernavn eller passord
+        res.status(400).json({ message: jsonwebtoken_signin_token.error_message })
+    } else { // hvis try-catchen i login funksjonen catcher noe
         res.status(500).json({ message: "Det oppstod en feil under innlogging.", error: jsonwebtoken_signin_token.error })
     }
 })

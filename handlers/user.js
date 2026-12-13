@@ -58,19 +58,19 @@ export async function login(username, password) {
 
     try {
         // hvis bruker ikke finnes, returner 400
-        if (!database_user) return res.status(400).json({ message: "Feil brukernavn eller passord" });
+        if (!database_user) return { error_message: "Feil brukernavn eller passord" };
 
         // sjekk hvis passord fra request passer med passord fra databasen
         const matching_password = await bcrypt.compare(password, database_user.password);
-        if (!matching_password) return res.status(400).json({ message: "Feil brukernavn eller passord" });
+        if (!matching_password) return { error_message: "Feil brukernavn eller passord" };
 
         // lag en jwt login token
         const jwt_login_token = jsonwebtoken.sign({ id: database_user.id, username: database_user.username }, process.env.JSONWEBTOKEN_PRIVATE_KEY);
         console.log(`Generert jsonwebtoken for bruker ${database_user.username} (ID: ${database_user.id}). Token: ${jwt_login_token}`);
 
         return { token: jwt_login_token };
-    } catch {
-        return new Error({ error: err.message });
+    } catch (error) {
+        return new Error({ error: error });
     }
 }
 
