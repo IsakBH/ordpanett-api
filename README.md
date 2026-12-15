@@ -1,14 +1,26 @@
-## Ord På Nett API
+# Ord På Nett API
 API backend for Ord På Nett
 
-### Dokumentasjon:
-Litt dokumentasjon om hvordan det funker og hvordan den kan brukes.
+## Innhold
+* [Dokumentasjon](#dokumentasjon)
+    - [Routes](#routes)
+        - [System](#system)
+        - [Brukere](#brukere)
+        - [Autentisering](#autentisering)
+        - [Dokumenter](#dokumenter)
 
-#### Routes:
-Parametere blir understreket.
+# Dokumentasjon:
+Hvordan den funker og hvordan den kan brukes.
+
+## Routes
+Parametere blir <ins>understreket</ins>
+
+### System
 * ***/health***
     * Helsesjekk for klientene, slik at de vet om tjeneren er oppe og klar for å ta imot requests.
     * Returnerer: "ok"
+
+### Brukere
 * ***/users***
     * En midlertidig route brukt for testing under utvikling for å liste alle brukere fra databasen.
     * Returnerer: JSON med alle rows fra 'users' tabellen.
@@ -18,6 +30,8 @@ Parametere blir understreket.
     * Returnerer:
         * Ved suksess: JSON med all data om oppgitt bruker fra 'users' tabellen.
         * Ved feil: Fant ingen data om bruker ${user_id} i databasen. Kan den oppgitte bruker ID-en være feil?
+
+### Autentisering
 * ***/create_new_user***
     * Oppretter ny bruker i databasen med informasjon fra JSON i request body
     * JSON Request parametere: username, password
@@ -31,3 +45,6 @@ Parametere blir understreket.
         * Ved suksess: HTTP 200, JSON med melding 'Innlogging vellykket :)" og en JSON Web Token.
         * Ved dårlige credentials: HTTP 400 og JSON med melding 'Feil brukernavn eller passord'
         * Ved feil: HTTP 500, JSON med melding 'Det oppstod en feil under pålogging' og feilmelding.
+
+### Dokumenter
+* Ingenting her enda, men det kommer 😎
