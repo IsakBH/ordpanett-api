@@ -30,7 +30,7 @@ Parametere blir <ins>understreket</ins>
 
 * **GET** ***/user/<ins>user_id</ins>***
     * Henter all informasjon om 1 bruker via bruker ID, som blir oppgitt i requesten
-    * Parametere: user_id
+    * Parametere: `user_id`
     * Returnerer:
         * Ved suksess:
             * HTTP: 200
@@ -42,7 +42,7 @@ Parametere blir <ins>understreket</ins>
 ### Autentisering
 * **POST** ***/create_new_user***
     * Oppretter ny bruker i databasen med informasjon fra JSON i request body
-    * JSON Request parametere: username, password
+    * JSON Request parametere: `username`, `password`
     * Request headers: "Content-Type: application/json"
     * Returnerer:
         * Ved suksess:
@@ -54,7 +54,7 @@ Parametere blir <ins>understreket</ins>
 
 * **POST** ***/login***
     * Håndterer innlogging. Tar inn brukernavn og passord fra HTTP request, sjekker brk.navn opp mot databasen og sammenligner passord med bcrypt.
-    * JSON Request parametere: username, password
+    * JSON Request parametere: `username`, `password`
     * Request headers: "Content-Type: application/json"
     * Returnerer:
         * Ved suksess:
