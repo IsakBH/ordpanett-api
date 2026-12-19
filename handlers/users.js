@@ -1,4 +1,4 @@
-import { conn } from "./database.js";
+import { conn } from "../database/database.js";
 import { get_date_and_time } from "../utilities/dates.js";
 import bcrypt from "bcrypt";
 import jsonwebtoken from "jsonwebtoken";
