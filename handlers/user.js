@@ -1,4 +1,5 @@
 import { conn } from "./database.js";
+import { get_date_and_time } from "../utilities/dates.js";
 import bcrypt from "bcrypt";
 import jsonwebtoken from "jsonwebtoken";
 import "dotenv/config.js"; // rar måte å importe den på :thinking: - https://stackoverflow.com/questions/64620877/cant-use-dotenv-with-es6-modules
@@ -27,7 +28,7 @@ export async function get_user(user_id) {
      return new Promise((resolve, reject) => {
         conn.query(sql_statement, [user_id], function (error, result) {
             if (error) return reject(error);
-            console.log(`Informasjon om bruker ID ${user_id}: `, result);
+            console.log(`Informasjon om bruker med ID ${user_id}: `, result);
             resolve(result);
         });
     });
@@ -65,8 +66,20 @@ export async function login(username, password) {
         if (!matching_password) return { error_message: "Feil brukernavn eller passord" };
 
         // lag en jwt login token
-        const jwt_login_token = jsonwebtoken.sign({ id: database_user.id, username: database_user.username }, process.env.JSONWEBTOKEN_PRIVATE_KEY);
+        const jwt_login_token = jsonwebtoken.sign({
+                id: database_user.id,
+                username: database_user.username
+            }, process.env.JSONWEBTOKEN_PRIVATE_KEY, { expiresIn: '7d' }
+        );
         console.log(`Generert jsonwebtoken for bruker ${database_user.username} (ID: ${database_user.id}). Token: ${jwt_login_token}`);
+
+        const sql_statement = "UPDATE users SET last_logon = ? WHERE id = ?"
+        const current_date_and_time = get_date_and_time();
+        console.log(current_date_and_time)
+        conn.query(sql_statement, [current_date_and_time, database_user.id], function (error) {
+            if (error) throw error;
+            console.log("Oppdatert user kolonne med nåværende tid og dato :D");
+        })
 
         return { token: jwt_login_token };
     } catch (error) {
