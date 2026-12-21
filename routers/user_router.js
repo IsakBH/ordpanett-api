@@ -1,7 +1,6 @@
 import express from "express";
 import { get_user, get_users } from "../handlers/users.js";
 
-const app = express();
 const user_router = express.Router();
 
 user_router.get("/users", async function (req, res) {

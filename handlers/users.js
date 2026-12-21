@@ -13,7 +13,7 @@ export async function get_users() {
     return new Promise((resolve, reject) => {
         conn.query(sql_statement, function (error, result) {
             if (error) return reject(error);
-            console.log("I got a result! Here it is: ", result);
+            console.log("I got a result! Here it is: " + result);
             resolve(result);
         });
     });
@@ -36,7 +36,7 @@ export async function get_user(user_id) {
 
 // oppretter ny bruker i databasen.
 // metode: POST
-// route: /create_new_user
+// route: /register
 export async function create_new_user(username, password) {
     const sql_statement = "INSERT INTO users (username, password) VALUES (?, ?);"
 

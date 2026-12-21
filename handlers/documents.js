@@ -1,0 +1,38 @@
+import { conn } from "../database/database.js";
+
+// sjekker om oppgitt dokument (dokument uuid) allerede finnes i databasen
+export async function find_document(uuid) {
+    const sql_statement = "SELECT * FROM documents WHERE id = ?";
+
+    return new Promise((resolve, reject) => {
+        conn.query(sql_statement, [uuid], function (error, result) {
+            if (error) return reject(error);
+            if (result.length > 0) {
+                resolve(result);
+            } else { // reject hvis bruker ikke finnes
+                resolve(false);
+            }
+        })
+    })
+}
+
+// funksjon for å uploade et nytt dokument til databasen
+export async function create_new_document(document) {
+    const database_document = await find_document(document.id);
+
+    try {
+        // hvis dokument allerede finnes, returner feilmelding
+        if (database_document) return { error_message: "Dokument med samme UUID finnes allerede i databasen." };
+
+        const sql_statement = "INSERT INTO documents (id, user_id, name, content, date_last_modified, date_created, version_hash, date_last_synced) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+
+        return new Promise((resolve, reject) => {
+            conn.query(sql_statement, [document.id, document.user_id, document.name, document.content, document.date_last_modified, document.date_created, document.version_hash, document.date_last_synced], function (error, result) {
+                if (error) return reject(error);
+                return resolve(result);
+            })
+        })
+    } catch (error) {
+        return new Error({ error: error });
+    }
+}
