@@ -40,7 +40,7 @@ Parametere blir <ins>understreket</ins>
             * Data: Fant ingen data om bruker ${user_id} i databasen. Kan den oppgitte bruker ID-en være feil?
 
 ### Autentisering
-* **POST** ***/create_new_user***
+* **POST** ***/register***
     * Oppretter ny bruker i databasen med informasjon fra JSON i request body
     * JSON Request parametere: `username`, `password`
     * Request headers: "Content-Type: application/json"

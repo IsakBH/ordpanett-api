@@ -22,6 +22,7 @@ authentication_router.post("/register", async function (req, res) {
 
 authentication_router.post("/login", async function (req, res) {
     console.log("Mottatt request for å logge inn.");
+    console.log(req.body);
     let request_username = req.body.username.toString().trim().replace(/[^a-zA-Z0-9]/g, '');
     let request_password = req.body.password.toString().trim().replace(/[^a-zA-Z0-9]/g, '');
 
