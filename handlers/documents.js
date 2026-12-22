@@ -36,3 +36,13 @@ export async function create_new_document(document) {
         return new Error({ error: error });
     }
 }
+
+export async function get_documents(request_user_object) {
+    const sql_statement = "SELECT * FROM documents WHERE user_id = ?";
+    return new Promise((resolve, reject) => {
+        conn.query(sql_statement, [request_user_object.id], function (error, result) {
+            if (error) return reject(error);
+            return resolve(result);
+        })
+    })
+}

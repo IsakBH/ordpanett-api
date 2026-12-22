@@ -1,4 +1,3 @@
-import express from 'express';
 import jsonwebtoken from "jsonwebtoken";
 import "dotenv/config.js"; // rar måte å importe den på :thinking: - https://stackoverflow.com/questions/64620877/cant-use-dotenv-with-es6-modules
 
