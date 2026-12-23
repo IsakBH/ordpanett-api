@@ -20,4 +20,9 @@ document_router.post("/get_documents", authentication_check, async function (req
     res.send(document_list);
 })
 
+document_router.post("/delete_document", authentication_check, async function (req, res) {
+    const document_to_be_deleted = req.body.document_id;
+    res.send(document_to_be_deleted);
+})
+
 export default document_router;
