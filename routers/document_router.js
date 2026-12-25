@@ -1,6 +1,6 @@
 import express from "express";
 import { authentication_check } from "../middleware/authentication.js";
-import { create_new_document, get_documents } from "../handlers/documents.js";
+import { create_new_document, delete_document, get_documents } from "../handlers/documents.js";
 
 const document_router = express.Router();
 
@@ -22,7 +22,13 @@ document_router.post("/get_documents", authentication_check, async function (req
 
 document_router.post("/delete_document", authentication_check, async function (req, res) {
     const document_to_be_deleted = req.body.document_id;
-    res.send(document_to_be_deleted);
+    const user_id = req.user.id;
+    const deleted_document = await delete_document(document_to_be_deleted, user_id);
+    if (deleted_document) {
+        res.send(deleted_document);
+    } else { // hvis affected_rows av query er 0, se documents.js
+        res.send("Enten har du ikke tilgang til dokumentet, eller så finnes det ikke i databasen.");
+    }
 })
 
 export default document_router;

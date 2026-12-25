@@ -46,3 +46,18 @@ export async function get_documents(request_user_object) {
         })
     })
 }
+
+export async function delete_document(document_id, user_id) {
+    const sql_statement = "DELETE FROM documents WHERE id = ? AND user_id = ?";
+    return new Promise((resolve, reject) => {
+        conn.query(sql_statement, [document_id, user_id], function (error, result) {
+            if (error) return reject(error);
+            if (result.affectedRows == 0) {
+                console.log(`Oppgitt dokument ID (${document_id}) finnes ikke i databasen, eller så har ikke spørende bruker (${user_id}) tilgang til det`)
+                return resolve(0);
+            } else {
+                return resolve(`Slettet dokument med ID ${document_id} og bruker ID ${user_id}`);
+            }
+        })
+    })
+}
