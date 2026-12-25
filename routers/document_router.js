@@ -1,6 +1,6 @@
 import express from "express";
 import { authentication_check } from "../middleware/authentication.js";
-import { create_new_document, delete_document, get_documents } from "../handlers/documents.js";
+import { create_new_document, delete_document, get_document, get_documents } from "../handlers/documents.js";
 
 const document_router = express.Router();
 
@@ -27,6 +27,19 @@ document_router.post("/delete_document", authentication_check, async function (r
     if (deleted_document) {
         res.send(deleted_document);
     } else { // hvis affected_rows av query er 0, se documents.js
+        res.send("Enten har du ikke tilgang til dokumentet, eller så finnes det ikke i databasen.");
+    }
+})
+
+document_router.post("/get_document", authentication_check, async function (req, res) {
+    const document_id = req.body.document_id;
+    const user_id = req.user.id;
+    const database_document = await get_document(document_id, user_id);
+    console.log(database_document);
+    if (database_document.length > 0) {
+        res.send(database_document);
+    } else { // hvis affected_rows av query er 0, se documents.js
+        console.log("Bruker fella har ikke tilgang lol");
         res.send("Enten har du ikke tilgang til dokumentet, eller så finnes det ikke i databasen.");
     }
 })

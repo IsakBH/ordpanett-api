@@ -61,3 +61,19 @@ export async function delete_document(document_id, user_id) {
         })
     })
 }
+
+export async function get_document(document_id, user_id) {
+    const sql_statement = "SELECT id, name, content, date_last_modified, date_created, version_hash, date_last_synced FROM documents WHERE id = ? AND user_id = ?";
+
+    return new Promise((resolve, reject) => {
+        conn.query(sql_statement, [document_id, user_id], function (error, result) {
+            if (error) return reject(error);
+            if (!result) {
+                console.log(`Oppgitt dokument ID (${document_id}) finnes ikke i databasen, eller så har ikke spørende bruker (${user_id}) tilgang til det`)
+                return resolve(0);
+            } else {
+                return resolve(result);
+            }
+        })
+    })
+}
