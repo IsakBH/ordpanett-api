@@ -77,3 +77,21 @@ export async function get_document(document_id, user_id) {
         })
     })
 }
+
+export async function rename_document(new_document_name, new_version_hash, new_date_last_synced, new_date_last_modified, document_id, user_id) {
+    const sql_statement = "UPDATE documents SET name = ?, version_hash = ?, date_last_synced = ?, date_last_modified = ? WHERE id = ? AND user_id = ?";
+
+    return new Promise((resolve, reject) => {
+        conn.query(sql_statement, [new_document_name, new_version_hash, new_date_last_synced, new_date_last_modified, document_id, user_id], function (error, result) {
+            if (error) return reject(error);
+            if (result.changedRows == 0) {
+                console.log("Ingen rows er endret i databasen. Dokument finnes enten ikke, eller så har ikke bruker tilgang til det.");
+                return resolve(0);
+            } else {
+                console.log(`Dokument (${document_id}) har fått nytt navn (${new_document_name})`)
+                console.log(result);
+                return resolve("Dokument har fått nytt navn");
+            }
+        })
+    })
+}
